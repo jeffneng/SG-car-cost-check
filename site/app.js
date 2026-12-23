@@ -118,7 +118,7 @@ function renderMargins() {
     const el = $(id); if (!el) return;
     el.innerHTML = `<td class="lbl">${label}</td>` + cars.map((c) => `<td class="n">${fn(c)}</td>`).join("");
   };
-  const pill = (m) => !m ? "–" : `<span class="pill ${m.amt >= 0 ? "good" : "bad"}">${fmt(m.amt)}<span class="pct"> · ${m.pct.toFixed(1)}%</span></span>`;
+  const pill = (m) => !m ? "–" : `<span class="pill ${m.amt > 0 ? "bad" : "good"}">${fmt(m.amt)}<span class="pct"> · ${m.pct.toFixed(1)}%</span></span>`;
   set("marginLatest", "Est. margin vs latest-COE cost", (c) => pill(margin(state.quotes[c.id], costs(c).costLatest)));
   set("marginPdf", `Est. margin at ${esc(DATA.cars.month)} COE (outdated)`, (c) => pill(margin(state.quotes[c.id], c.total_pdf)));
   set("roomRow", "Quote vs distributor’s price", (c) => {
