@@ -103,7 +103,7 @@ function renderCompare() {
     ${row("COE", (c, x) => fmt(x.latestCoe))}
     ${row("Car cost", (c, x) => `<span class="${x.costLatest === bestLatest && cars.length > 1 ? "best" : ""}">${fmt(x.costLatest)}</span>`, "total")}
     ${row("Cost mix", (c, x) => bar(c, x))}
-    ${sec(`With COE in LTA ${esc(DATA.cars.month)} PDF`)}
+    ${sec(`For reference: COE at ${esc(DATA.cars.month)} 1st bidding (now outdated)`)}
     ${row("COE", (c) => fmt(c.coe_pdf))}
     ${row("Car cost", (c) => fmt(c.total_pdf), "total")}
     </tbody></table></div>
@@ -120,7 +120,7 @@ function renderMargins() {
   };
   const pill = (m) => !m ? "–" : `<span class="pill ${m.amt >= 0 ? "good" : "bad"}">${fmt(m.amt)}<span class="pct"> · ${m.pct.toFixed(1)}%</span></span>`;
   set("marginLatest", "Est. margin vs latest-COE cost", (c) => pill(margin(state.quotes[c.id], costs(c).costLatest)));
-  set("marginPdf", `Est. margin vs ${esc(DATA.cars.month)}-COE cost`, (c) => pill(margin(state.quotes[c.id], c.total_pdf)));
+  set("marginPdf", `Est. margin at ${esc(DATA.cars.month)} COE (outdated)`, (c) => pill(margin(state.quotes[c.id], c.total_pdf)));
   set("roomRow", "Quote vs distributor’s price", (c) => {
     const q = state.quotes[c.id];
     return q > 0 && c.dist_price ? `<span class="muted">${fmt(q - c.dist_price)}</span>` : "–";
