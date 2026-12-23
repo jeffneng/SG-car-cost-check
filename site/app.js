@@ -1,6 +1,6 @@
 "use strict";
 function start(DATA) {
-const DEFAULTS = ["TOYOTA|COROLLA ALTIS 1.6 ELEGANCE", "BYD|ATTO 3 EXTENDED RANGE", "TESLA|MODEL 3 RWD 110"];
+const DEFAULTS = ["TOYOTA|COROLLA ALTIS HYBRID", "BYD|ATTO 3 EXTENDED RANGE", "TESLA|MODEL Y LR RWD"];
 const KEY = "sgcarcost.v1";
 const $ = (id) => document.getElementById(id);
 const fmt = (n) => (n == null ? "–" : (n < 0 ? "−$" : "$") + Math.abs(Math.round(n)).toLocaleString("en-SG"));
@@ -76,7 +76,10 @@ function renderCompare() {
     return `<div class="bar" title="OMV / Excise+GST / ARF / COE">${pos.map((p, i) => `<i style="width:${(p[1] / tot) * 100}%;background:${cl[i]}"></i>`).join("")}</div>`;
   };
 
-  $("compareBody").innerHTML = `<div class="tablewrap"><table class="cmp">
+  const eeaiNote = cars.some((c) => c.eeai < 0)
+    ? `<p class="notice"><strong>EV buyers:</strong> the EV incentive (EEAI) shown applies only to cars registered by 31 Dec 2026. Registered later, without it, the cost is higher and the margin lower.</p>` : "";
+
+  $("compareBody").innerHTML = `${eeaiNote}<div class="tablewrap"><table class="cmp">
     <thead><tr><th></th>${cars.map((c) => `<th class="car"><select class="pick" data-slot="${cars.indexOf(c)}" aria-label="Model ${cars.indexOf(c) + 1}">${MODEL_OPTIONS(c.id)}</select>
       <span class="name"><strong>${esc(c.make)}</strong> ${esc(c.model)}</span>
       <small>Cat ${c.cat} · ${esc(fuelName(c.fuel))} · ${c.cc ? c.cc.toLocaleString() + " cc · " : ""}${c.kw} kW · VES ${esc(c.ves_band)}</small></th>`).join("")}</tr></thead>
